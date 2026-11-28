@@ -179,12 +179,12 @@ td {
     vertical-align:middle;
 }
 td.num, th.num { text-align:right; }
-.fila-semana {
+.fila-mes {
     cursor:pointer;
     transition:.12s ease;
 }
-.fila-semana:hover { background:#F5F9FC; }
-.fila-semana.abierta {
+.fila-mes:hover { background:#F5F9FC; }
+.fila-mes.abierta {
     background:var(--azul-claro);
     font-weight:700;
 }
@@ -281,26 +281,26 @@ td.num, th.num { text-align:right; }
     .card { padding:11px; }
     .card .valor { font-size:22px; }
 
-    table.tabla-semanal {
+    table.tabla-mensual {
         min-width:0;
     }
-    .tabla-semanal thead {
+    .tabla-mensual thead {
         display:none;
     }
-    .tabla-semanal tbody,
-    .tabla-semanal tr.fila-semana,
-    .tabla-semanal tr.fila-semana td {
+    .tabla-mensual tbody,
+    .tabla-mensual tr.fila-mes,
+    .tabla-mensual tr.fila-mes td {
         display:block;
         width:100%;
     }
-    .tabla-semanal tr.fila-semana {
+    .tabla-mensual tr.fila-mes {
         margin:0 0 10px;
         border:1px solid var(--borde);
         border-radius:10px;
         overflow:hidden;
         background:#fff;
     }
-    .tabla-semanal tr.fila-semana td {
+    .tabla-mensual tr.fila-mes td {
         display:grid;
         grid-template-columns:minmax(120px,38%) minmax(0,62%);
         gap:8px;
@@ -308,24 +308,24 @@ td.num, th.num { text-align:right; }
         border-bottom:1px solid #EEF2F5;
         text-align:left !important;
     }
-    .tabla-semanal tr.fila-semana td::before {
+    .tabla-mensual tr.fila-mes td::before {
         content:attr(data-label);
         font-size:12px;
         font-weight:800;
         color:var(--muted);
     }
-    .tabla-semanal tr.fila-semana td:first-child::before {
-        content:"Semana";
+    .tabla-mensual tr.fila-mes td:first-child::before {
+        content:"Mes";
     }
-    .tabla-semanal tr.detalle-row {
+    .tabla-mensual tr.detalle-row {
         display:none;
         width:100%;
     }
-    .tabla-semanal tr.detalle-row.visible {
+    .tabla-mensual tr.detalle-row.visible {
         display:block;
         width:100%;
     }
-    .tabla-semanal tr.detalle-row.visible td {
+    .tabla-mensual tr.detalle-row.visible td {
         display:block;
         width:100%;
     }
@@ -350,13 +350,13 @@ td.num, th.num { text-align:right; }
 <style>
 /* Corrección expandir/contraer en móvil */
 @media (max-width:900px){
-    .tabla-semanal tr.detalle-row{
+    .tabla-mensual tr.detalle-row{
         display:none !important;
     }
-    .tabla-semanal tr.detalle-row.visible{
+    .tabla-mensual tr.detalle-row.visible{
         display:block !important;
     }
-    .tabla-semanal tr.detalle-row.visible > td{
+    .tabla-mensual tr.detalle-row.visible > td{
         display:block !important;
         width:100% !important;
     }
@@ -369,7 +369,7 @@ td.num, th.num { text-align:right; }
     <div class="header-inner">
         <div>
             <h1>Estadística de Venta-Concretada</h1>
-            <p>Resumen semanal con apertura a detalle diario · Secuencias de trabajo</p>
+            <p>Resumen mensual con apertura a detalle diario · Secuencias de trabajo</p>
         </div>
         <div class="badge">CircuitDesignMX</div>
     </div>
@@ -391,10 +391,10 @@ td.num, th.num { text-align:right; }
             <div class="campo">
                 <label for="filtroPeriodo">Periodo</label>
                 <select id="filtroPeriodo">
-                    <option value="12">Últimas 12 semanas</option>
-                    <option value="26">Últimas 26 semanas</option>
-                    <option value="52">Últimas 52 semanas</option>
-                    <option value="all">Todas las semanas</option>
+                    <option value="3">Últimos 3 meses con ventas</option>
+                    <option value="6">Últimos 6 meses con ventas</option>
+                    <option value="12">Últimos 12 meses con ventas</option>
+                    <option value="all">Todos los meses</option>
                 </select>
             </div>
             <button id="btnActualizar" type="button">Actualizar</button>
@@ -413,9 +413,9 @@ td.num, th.num { text-align:right; }
             <div class="nota">Registros Venta-Concretada</div>
         </div>
         <div class="card">
-            <div class="titulo">Promedio semanal</div>
+            <div class="titulo">Promedio mensual</div>
             <div class="valor" id="kpiPromedio">0</div>
-            <div class="nota">Cantidad / semanas con venta</div>
+            <div class="nota">Cantidad / meses con venta</div>
         </div>
         <div class="card">
             <div class="titulo">Proyectos</div>
@@ -426,15 +426,15 @@ td.num, th.num { text-align:right; }
 
     <section class="panel" style="margin-top:14px;">
         <div class="seccion-titulo">
-            <h2>Ventas por semana</h2>
+            <h2>Ventas por mes</h2>
             <div id="estado" class="estado">Cargando...</div>
         </div>
 
         <div class="tabla-wrap">
-            <table class="tabla-semanal">
+            <table class="tabla-mensual">
                 <thead>
                     <tr>
-                        <th>Semana</th>
+                        <th>Mes</th>
                         <th>Periodo</th>
                         <th class="num">Cantidad</th>
                         <th class="num">Ventas</th>
@@ -442,7 +442,7 @@ td.num, th.num { text-align:right; }
                         <th>Comparativo</th>
                     </tr>
                 </thead>
-                <tbody id="tablaSemanas"></tbody>
+                <tbody id="tablaMeses"></tbody>
             </table>
         </div>
 
@@ -504,44 +504,17 @@ function isoFecha(fecha) {
     return `${y}-${m}-${d}`;
 }
 
-function lunesDeSemana(fecha) {
-    const f = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
-    const dia = f.getDay(); // 0 domingo
-    const delta = dia === 0 ? -6 : 1 - dia;
-    f.setDate(f.getDate() + delta);
-    return f;
+function inicioDeMes(fecha) {
+    return new Date(fecha.getFullYear(), fecha.getMonth(), 1);
 }
 
-function domingoDeSemana(lunes) {
-    const f = new Date(lunes);
-    f.setDate(f.getDate()+6);
-    return f;
+function finDeMes(inicio) {
+    return new Date(inicio.getFullYear(), inicio.getMonth()+1, 0);
 }
 
-function numeroSemanaISO(fecha) {
-    const d = new Date(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()));
-    const dayNum = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    const yearStart = new Date(Date.UTC(d.getUTCFullYear(),0,1));
-    return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
-}
-
-function anioSemanaISO(fecha) {
-    const d = new Date(Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate()));
-    const dayNum = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
-    return d.getUTCFullYear();
-}
-
-function claveSemana(fecha) {
-    const lunes = lunesDeSemana(fecha);
-    return isoFecha(lunes);
-}
-
-function etiquetaSemana(lunes) {
-    const num = numeroSemanaISO(lunes);
-    const anio = anioSemanaISO(lunes);
-    return `Semana ${String(num).padStart(2,"0")} · ${anio}`;
+function etiquetaMes(inicio) {
+    const nombre = new Intl.DateTimeFormat("es-MX", {month:"long", year:"numeric"}).format(inicio);
+    return nombre.charAt(0).toUpperCase() + nombre.slice(1);
 }
 
 async function traerPagina(desde, hasta) {
@@ -636,24 +609,24 @@ function aplicarFiltros() {
         return true;
     });
 
-    // El límite de semanas se aplica DESPUÉS del agrupado,
-    // para no cortar una semana por registros individuales.
+    // El límite de meses se aplica DESPUÉS del agrupado,
+    // para no cortar un mes por registros individuales.
     datosFiltrados = registros;
     render(periodo);
 }
 
-function agruparSemanas(registros) {
+function agruparMeses(registros) {
     const mapa = new Map();
 
     for (const r of registros) {
-        const lunes = lunesDeSemana(r._fecha);
-        const key = isoFecha(lunes);
+        const inicio = inicioDeMes(r._fecha);
+        const key = isoFecha(inicio);
 
         if (!mapa.has(key)) {
             mapa.set(key, {
                 key,
-                lunes,
-                domingo: domingoDeSemana(lunes),
+                inicio,
+                fin: finDeMes(inicio),
                 cantidad: 0,
                 ventas: 0,
                 proyectos: new Set(),
@@ -670,7 +643,7 @@ function agruparSemanas(registros) {
         w.registros.push(r);
     }
 
-    return [...mapa.values()].sort((a,b) => b.lunes - a.lunes);
+    return [...mapa.values()].sort((a,b) => b.inicio - a.inicio);
 }
 
 function agruparDias(registros) {
@@ -700,24 +673,24 @@ function agruparDias(registros) {
 }
 
 function render(periodo) {
-    let semanas = agruparSemanas(datosFiltrados);
+    let meses = agruparMeses(datosFiltrados);
 
     if (periodo !== "all") {
-        semanas = semanas.slice(0, Number(periodo));
+        meses = meses.slice(0, Number(periodo));
     }
 
-    const registrosVisibles = semanas.flatMap(s => s.registros);
-    actualizarKPIs(semanas, registrosVisibles);
-    renderSemanas(semanas);
+    const registrosVisibles = meses.flatMap(s => s.registros);
+    actualizarKPIs(meses, registrosVisibles);
+    renderMeses(meses);
 }
 
-function actualizarKPIs(semanas, registros) {
+function actualizarKPIs(meses, registros) {
     const totalCantidad = registros.reduce((a,r)=>a+numero(r.gs_ctda),0);
     const ventas = registros.length;
     const proyectos = new Set(
         registros.map(r=>String(r.gs_proyecto||"").trim()).filter(Boolean)
     ).size;
-    const promedio = semanas.length ? totalCantidad / semanas.length : 0;
+    const promedio = meses.length ? totalCantidad / meses.length : 0;
 
     document.getElementById("kpiCantidad").textContent = fmtNumero.format(totalCantidad);
     document.getElementById("kpiVentas").textContent = fmtNumero.format(ventas);
@@ -725,39 +698,39 @@ function actualizarKPIs(semanas, registros) {
     document.getElementById("kpiProyectos").textContent = fmtNumero.format(proyectos);
 }
 
-function renderSemanas(semanas) {
-    const tbody = document.getElementById("tablaSemanas");
+function renderMeses(meses) {
+    const tbody = document.getElementById("tablaMeses");
     const sinDatos = document.getElementById("sinDatos");
 
     tbody.innerHTML = "";
-    sinDatos.classList.toggle("oculto", semanas.length !== 0);
+    sinDatos.classList.toggle("oculto", meses.length !== 0);
 
-    if (!semanas.length) return;
+    if (!meses.length) return;
 
-    const maxCantidad = Math.max(...semanas.map(s=>s.cantidad),1);
+    const maxCantidad = Math.max(...meses.map(s=>s.cantidad),1);
 
-    semanas.forEach((semana, idx) => {
+    meses.forEach((mes, idx) => {
         const tr = document.createElement("tr");
-        tr.className = "fila-semana";
+        tr.className = "fila-mes";
         tr.dataset.detalle = `detalle-${idx}`;
 
-        const proyectos = [...semana.proyectos].sort((a,b)=>a.localeCompare(b,"es"));
-        const pct = Math.max(2, Math.round((semana.cantidad/maxCantidad)*100));
+        const proyectos = [...mes.proyectos].sort((a,b)=>a.localeCompare(b,"es"));
+        const pct = Math.max(2, Math.round((mes.cantidad/maxCantidad)*100));
 
         tr.innerHTML = `
-            <td data-label="Semana">
+            <td data-label="Mes">
                 <span class="chevron">▶</span>
-                <strong>${escapar(etiquetaSemana(semana.lunes))}</strong>
+                <strong>${escapar(etiquetaMes(mes.inicio))}</strong>
             </td>
             <td data-label="Periodo">
-                ${escapar(fmtFecha.format(semana.lunes))}
-                <br><span class="proyectos">al ${escapar(fmtFecha.format(semana.domingo))}</span>
+                ${escapar(fmtFecha.format(mes.inicio))}
+                <br><span class="proyectos">al ${escapar(fmtFecha.format(mes.fin))}</span>
             </td>
             <td data-label="Cantidad" class="num">
-                <strong>${fmtNumero.format(semana.cantidad)}</strong>
+                <strong>${fmtNumero.format(mes.cantidad)}</strong>
             </td>
             <td data-label="Ventas" class="num">
-                ${fmtNumero.format(semana.ventas)}
+                ${fmtNumero.format(mes.ventas)}
             </td>
             <td data-label="Proyectos">
                 <span class="pill">${proyectos.length}</span>
@@ -772,7 +745,7 @@ function renderSemanas(semanas) {
         detalle.id = `detalle-${idx}`;
         detalle.className = "detalle-row";
 
-        const dias = agruparDias(semana.registros);
+        const dias = agruparDias(mes.registros);
         detalle.innerHTML = `
             <td colspan="6" class="detalle-cell">
                 ${htmlDetalleDias(dias)}
@@ -846,7 +819,7 @@ async function actualizar() {
         const estado = document.getElementById("estado");
         estado.classList.add("error");
         estado.textContent = "Error al consultar Supabase";
-        document.getElementById("tablaSemanas").innerHTML = "";
+        document.getElementById("tablaMeses").innerHTML = "";
         document.getElementById("sinDatos").classList.remove("oculto");
         document.getElementById("sinDatos").textContent =
             "No fue posible cargar los datos. " + err.message;
