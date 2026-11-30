@@ -451,6 +451,20 @@ td.num, th.num { text-align:right; }
         </div>
     </section>
 
+    <section class="panel">
+        <div class="seccion-titulo">
+            <h2>Consumo mensual de placas por proyecto</h2>
+        </div>
+        <p class="proyectos" id="notaConsumo">Consumo basado en Venta-Concretada.</p>
+        <div class="tabla-wrap">
+            <table id="tablaConsumo" style="min-width:480px">
+                <thead id="encabezadoConsumo"></thead>
+                <tbody id="cuerpoConsumo"></tbody>
+            </table>
+        </div>
+        <div id="sinConsumo" class="sin-datos oculto">No hay datos de consumo para los filtros seleccionados.</div>
+    </section>
+
     <div class="footer">
         Fuente: gs_secuencias · Proceso: Venta-Concretada
     </div>
@@ -682,6 +696,42 @@ function render(periodo) {
     const registrosVisibles = meses.flatMap(s => s.registros);
     actualizarKPIs(meses, registrosVisibles);
     renderMeses(meses);
+    renderConsumo(meses);
+}
+
+function renderConsumo(meses) {
+    const columnas = [...meses].reverse();
+    const encabezado = document.getElementById("encabezadoConsumo");
+    const cuerpo = document.getElementById("cuerpoConsumo");
+    const sinDatos = document.getElementById("sinConsumo");
+    const nota = document.getElementById("notaConsumo");
+    const proyectos = new Map();
+    const totales = columnas.map(() => 0);
+    columnas.forEach((mes, i) => {
+        for (const r of mes.registros) {
+            const nombre = String(r.gs_proyecto || "").trim() || "Sin proyecto";
+            if (!proyectos.has(nombre)) proyectos.set(nombre, columnas.map(() => 0));
+            const cantidad = numero(r.gs_ctda);
+            proyectos.get(nombre)[i] += cantidad;
+            totales[i] += cantidad;
+        }
+    });
+    encabezado.innerHTML = `<tr><th>Proyecto</th>${columnas.map(m =>
+        `<th class="num">${escapar(etiquetaMes(m.inicio))}</th>`).join("")}
+        <th class="num">Total placas</th><th class="num">Consumo mensual promedio</th></tr>`;
+    nota.textContent = `Venta-Concretada · Promedio = total de placas / ${columnas.length} meses mostrados. Los meses mostrados sin ventas del proyecto cuentan como cero.`;
+    sinDatos.classList.toggle("oculto", proyectos.size !== 0);
+    const fila = (nombre, cantidades, totalGeneral = false) => {
+        const total = cantidades.reduce((a,b) => a+b, 0);
+        const promedio = columnas.length ? total / columnas.length : 0;
+        return `<tr${totalGeneral ? ' style="background:var(--azul-claro);font-weight:700"' : ''}>
+            <td><strong>${escapar(nombre)}</strong></td>${cantidades.map(n => `<td class="num">${fmtNumero.format(n)}</td>`).join("")}
+            <td class="num">${fmtNumero.format(total)}</td><td class="num"><strong>${fmtNumero.format(promedio)}</strong></td></tr>`;
+    };
+    cuerpo.innerHTML = [...proyectos.entries()]
+        .sort(([a],[b]) => a.localeCompare(b,"es"))
+        .map(([nombre, cantidades]) => fila(nombre, cantidades)).join("")
+        + (proyectos.size ? fila("TOTAL", totales, true) : "");
 }
 
 function actualizarKPIs(meses, registros) {
@@ -820,6 +870,7 @@ async function actualizar() {
         estado.classList.add("error");
         estado.textContent = "Error al consultar Supabase";
         document.getElementById("tablaMeses").innerHTML = "";
+        renderConsumo([]);
         document.getElementById("sinDatos").classList.remove("oculto");
         document.getElementById("sinDatos").textContent =
             "No fue posible cargar los datos. " + err.message;
