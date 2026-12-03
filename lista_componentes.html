@@ -2589,8 +2589,8 @@ td.numero-derecha {
   <h2 id="titulo-consumo-componentes">Consumo de Componentes · Cobertura de 3 meses</h2>
   <div class="tabla-wrap consumo-componentes-wrap">
     <table id="tabla-consumo-componentes">
-      <thead><tr><th>idE</th><th>Descripción</th><th>Consumo por proyectos (1 mes)</th><th>Existencia STOCK</th><th>Consumo mes 1</th><th>Consumo mes 2</th><th>Consumo mes 3</th><th>Total 3 meses</th><th>Relacion</th></tr></thead>
-      <tbody id="consumo-componentes-body"><tr><td colspan="9">Consultando componentes...</td></tr></tbody>
+      <thead><tr><th>idE</th><th>Descripción</th><th>Consumo por proyectos (1 mes)</th><th>Existencia STOCK</th><th>Consumo mes 1</th><th>Consumo mes 2</th><th>Consumo mes 3</th><th>Total 3 meses</th><th>Relacion</th><th>Fecha último registro</th></tr></thead>
+      <tbody id="consumo-componentes-body"><tr><td colspan="10">Consultando componentes...</td></tr></tbody>
     </table>
   </div>
   <p id="consumo-componentes-estado" class="consumo-componentes-nota">Consumo por proyectos (1 mes): demanda bruta de Fabricacion-Plan × cp_ctda, sin descontar STOCK ni placas terminadas. Consumos mensuales: faltantes tras aplicar únicamente el STOCK actual a la demanda de cada mes, sin considerar placas terminadas.</p>
@@ -3306,7 +3306,17 @@ td.numero-derecha {
     // Necesidades de todos los proyectos con Fabricacion-Plan; BOM cp_proyectos.
     // Consumo mensual bruto: Fabricacion-Plan × cantidad por placa en cp_proyectos.
     // La cobertura mensual usa exclusivamente el stock físico contra la demanda bruta.
-    function renderConsumoComponentes(secuencias, bom, stock) {
+    function ultimasFechasRegistro(registros) {
+        const fechas = new Map();
+        for (const r of registros) {
+            const id = texto(r.cr_idE).trim().replace(/\.0$/, "");
+            const fecha = fechaBase(r.cr_fecha);
+            if (id && fecha && fecha > (fechas.get(id) || "")) fechas.set(id, fecha);
+        }
+        return fechas;
+    }
+
+    function renderConsumoComponentes(secuencias, bom, stock, fechasRegistro) {
         const tbody = document.getElementById("consumo-componentes-body");
         const nota = document.getElementById("consumo-componentes-estado");
         if (!tbody) return;
@@ -3360,7 +3370,7 @@ td.numero-derecha {
         });
         if (!items.length) {
             const tr=document.createElement("tr"), td=celda("Sin componentes asociados a los proyectos con Fabricacion-Plan.");
-            td.colSpan=9;tr.appendChild(td);tbody.appendChild(tr);return;
+            td.colSpan=10;tr.appendChild(td);tbody.appendChild(tr);return;
         }
         const sumas=[0,0,0], cantidadStock=[0];
         let sumaConsumo1Mes=0;
@@ -3368,11 +3378,12 @@ td.numero-derecha {
             const {st, faltantes} = item;
             const consumo1Mes = item.demandaMensual;
             const valores=[item.id,item.descripcion || (st ? st.descripcion : "—"),numeroVisible(consumo1Mes),st ? numeroVisible(st.cantidad):"—",
-                ...faltantes.map(numeroVisible),numeroVisible(item.total),mostrarRelacion(item.relacion)];
+                ...faltantes.map(numeroVisible),numeroVisible(item.total),mostrarRelacion(item.relacion),fechasRegistro ? (fechasRegistro.get(item.id) || "Sin registro") : "No disponible"];
             const tr=document.createElement("tr");
             valores.forEach((valor,i)=>{
                 const td=celda(valor);
-                if (i>=2 && valor==="0") td.classList.add("consumo-cero");
+                if (i===9) td.classList.add("fecha-celda");
+                if (i>=2 && i<=8 && valor==="0") td.classList.add("consumo-cero");
                 if (i>=4 && i<=7 && (i===7 ? faltantes.reduce((a,b)=>a+b,0) : faltantes[i-4]) > 0) td.classList.add("consumo-faltante");
                 tr.appendChild(td);
             });
@@ -3382,9 +3393,9 @@ td.numero-derecha {
             if (st) cantidadStock[0]+=st.cantidad;
         }
         const total=document.createElement("tr");
-        ["TOTAL","Todos los proyectos",numeroVisible(sumaConsumo1Mes),numeroVisible(cantidadStock[0]),...sumas.map(numeroVisible),numeroVisible(sumas.reduce((a,b)=>a+b,0)),mostrarRelacion(relacion(sumaConsumo1Mes,cantidadStock[0]))].forEach((v,i)=>{ const td=celda(v); if (i>=4 && i<=7 && (i===7 ? sumas.reduce((a,b)=>a+b,0) : sumas[i-4]) > 0) td.classList.add("consumo-faltante"); total.appendChild(td); });
+        ["TOTAL","Todos los proyectos",numeroVisible(sumaConsumo1Mes),numeroVisible(cantidadStock[0]),...sumas.map(numeroVisible),numeroVisible(sumas.reduce((a,b)=>a+b,0)),mostrarRelacion(relacion(sumaConsumo1Mes,cantidadStock[0])),"—"].forEach((v,i)=>{ const td=celda(v); if (i>=4 && i<=7 && (i===7 ? sumas.reduce((a,b)=>a+b,0) : sumas[i-4]) > 0) td.classList.add("consumo-faltante"); total.appendChild(td); });
         tbody.appendChild(total);
-        nota.textContent=`${items.length} componentes (idE) · Consumo por proyectos (1 mes): suma de Fabricacion-Plan × cp_ctda de todos los proyectos, sin descontar STOCK ni placas terminadas. Consumo mes 1, 2 y 3: faltantes de la demanda mensual bruta después de aplicar exclusivamente el STOCK actual en orden cronológico, sin considerar placas terminadas. Total 3 meses: suma de los faltantes. Relacion = Existencia STOCK / (Consumo por proyectos (1 mes) × 3); 1.00 equivale a tres meses de cobertura. ∞ indica stock positivo sin consumo; si ambos son cero, se muestra 0.00. Primero componentes sin stock (existencia cero, negativa o sin registro de inventario); después orden ascendente por Relacion. Las celdas en rojo claro indican faltantes de componentes mayores que cero.`;
+        nota.textContent=`${items.length} componentes (idE) · Consumo por proyectos (1 mes): suma de Fabricacion-Plan × cp_ctda de todos los proyectos, sin descontar STOCK ni placas terminadas. Consumo mes 1, 2 y 3: faltantes de la demanda mensual bruta después de aplicar exclusivamente el STOCK actual en orden cronológico, sin considerar placas terminadas. Total 3 meses: suma de los faltantes. Relacion = Existencia STOCK / (Consumo por proyectos (1 mes) × 3); 1.00 equivale a tres meses de cobertura. ∞ indica stock positivo sin consumo; si ambos son cero, se muestra 0.00. Primero componentes sin stock (existencia cero, negativa o sin registro de inventario); después orden ascendente por Relacion. Las celdas en rojo claro indican faltantes de componentes mayores que cero. Fecha último registro: fecha máxima de cr_fecha vinculada por cr_idE. ${fechasRegistro ? "Sin registro indica ausencia de una fecha válida." : "No se pudieron consultar las fechas de cr_registros."}`;
     }
 
     async function actualizarTodo() {
@@ -3410,11 +3421,14 @@ td.numero-derecha {
 
             // Consultar la lista completa del BOM y el STOCK, sin limitar idE.
             // Se mantienen los mismos filtros de proyectos publicados que el expediente.
-            const [bom, stock] = await Promise.all([
+            const [bom, stock, fechasRegistro] = await Promise.all([
                 fetchTabla("cp_proyectos", "cp_proyecto,cp_idE,cp_desc,cp_ctda"),
-                fetchTabla("cs_stock", "idE,cs_desc,cs_ctda")
+                fetchTabla("cs_stock", "idE,cs_desc,cs_ctda"),
+                fetchTabla("cr_registros", "cr_idE,cr_fecha", {order:"cr_id.asc"})
+                    .then(ultimasFechasRegistro)
+                    .catch(error => { console.error("Fechas de registros:", error); return null; })
             ]);
-            renderConsumoComponentes(secuenciasPublicadas, bom, stock);
+            renderConsumoComponentes(secuenciasPublicadas, bom, stock, fechasRegistro);
 
 
 
