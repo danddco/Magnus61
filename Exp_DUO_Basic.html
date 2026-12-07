@@ -2653,10 +2653,11 @@ td.numero-derecha {
 <img alt="Logo CircuitDesignMX" class="logo" src="Logo-Circuit-MX.jpg">
 </div>
 <h1 id="titulo">CircuitDesignMX</h1>
-<a class="home-link" href="https://danddco.github.io/Magnus61/San25Fco.html" title="Ir a la página inicial">Inicio</a>
+<a class="home-link" href="https://danddco.github.io/Magnus61/work_set.html" title="Ir a la página inicial">Inicio</a>
 </header>
 <main>
 <h1 class="seccion-principal">Expediente DUO Basic</h1><p id="estado-supabase" style="color: rgb(101, 119, 134); border-color: rgb(205, 216, 226); background: rgb(255, 255, 255);">Actualizando datos desde Supabase...</p>
+<div style="text-align:center;margin-bottom:12px"><button type="button" id="actualizar-stock" style="padding:8px 16px;background:#1f4e78;color:white;border:0;border-radius:8px;cursor:pointer;font-weight:bold">Actualizar datos y stock</button></div>
 
 <section id="configuracion-proyecto" class="config-panel">
 <details open="">
@@ -2664,7 +2665,7 @@ td.numero-derecha {
 <div class="config-content">
 <p>Modifica los parámetros, guarda para obtener una vista previa y pulsa <strong>Generar página HTML del proyecto</strong> para descargar un archivo independiente. Esta plantilla permanece disponible para crear otros proyectos.</p>
 <div class="proyectos-manager">
-<label for="cfg-seleccionar">Proyecto guardado<select id="cfg-seleccionar" aria-label="Seleccionar proyecto guardado"><option value="kit-led-conector">Kit Led / Conector</option><option value="proyecto-mw3jbvpb-qzyxw">DUO Basic</option><option value="proyecto-mw452xyx-bfw41">Mini</option><option value="proyecto-mw45yhhy-ijz1n">Fashident v1.0</option><option value="proyecto-mw45z005-j3doh">Purisystems v1.0</option><option value="proyecto-mw45zirb-qi1dz">Purimatic v2.2</option><option value="proyecto-mw460i2d-jwb7q">DUO Producto</option><option value="proyecto-mw52gpuw-ej9ii">DUO Pro</option><option value="proyecto-mw5hprz6-gtxjg">Veco v1.0</option></select></label>
+<label for="cfg-seleccionar">Proyecto guardado<select id="cfg-seleccionar" aria-label="Seleccionar proyecto guardado"><option value="kit-led-conector">Kit Led / Conector</option><option value="proyecto-mw3jbvpb-qzyxw">DUO Basic</option><option value="proyecto-mw452xyx-bfw41">Mini</option><option value="proyecto-mw45yhhy-ijz1n">Fashident v1.0</option><option value="proyecto-mw45z005-j3doh">Purisystems v1.0</option><option value="proyecto-mw45zirb-qi1dz">Purimatic v2.2</option><option value="proyecto-mw460i2d-jwb7q">DUO Producto</option><option value="proyecto-mw52gpuw-ej9ii">DUO Pro</option><option value="proyecto-mw5hprz6-gtxjg">Veco v1.0</option><option value="proyecto-mwy2lhp7-850t9">Purimatic Hielo</option></select></label>
 <button type="button" id="cfg-nuevo">＋ Nuevo proyecto</button>
 <button type="button" id="cfg-duplicar">Duplicar proyecto</button>
 <button type="button" id="cfg-eliminar" class="danger">Eliminar proyecto</button>
@@ -2674,8 +2675,6 @@ td.numero-derecha {
 <p class="manager-ayuda">Cada proyecto conserva sus propios datos en este navegador. Selecciona uno para cargarlo; pulsa Guardar y actualizar para registrar cambios. Descarga un respaldo para proteger tu información o trasladarla a otra computadora.</p>
 <div class="config-grid">
 <label>Nombre del proyecto<input id="cfg-proyecto" type="text"></label>
-<label>ID de componentes externos (separados por comas)<input id="cfg-externos" type="text"></label>
-<label>ID de componentes fijos (separados por comas)<input id="cfg-fijos" type="text"></label>
 <label>Ruta de la imagen de referencia<input id="cfg-imagen" type="text"></label>
 <label>Texto de referencia de la imagen<input id="cfg-pie" type="text"></label>
 <div class="config-grupo-titulos">Títulos y textos de los cuadros de información técnica</div>
@@ -2712,7 +2711,7 @@ td.numero-derecha {
 
         <div class="barras-proceso-escala" id="barras-proceso-escala">Entrada / Demanda Mensual · SMD / Entrada · TH / SMD · Diagnostico / Entrada · Lista para la Venta / Demanda Mensual</div>
 
-        <div id="barras-proceso-lista"><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Entrada de Placas</div><div class="barras-proceso-entrada-columna"><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 66.6667%;"></div><div class="barras-proceso-cantidad-barra"><span>40</span></div><div class="barras-proceso-marca-mes un-mes" title="1 mes"></div><div class="barras-proceso-marca-mes dos-meses" title="2 meses"></div></div><div class="barras-proceso-meses-escala"><span>0 %<small>0 meses</small></span><span>100 %<small>1 mes</small></span><span>200 %<small>2 meses</small></span><span>300 %<small>3 meses</small></span></div></div><div class="barras-proceso-dato"><strong>Faltan: 20</strong><span>200.0%</span><span class="barras-proceso-meses-valor">Cobertura: 2.00 meses</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Con SMD</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 72.5%;"></div><div class="barras-proceso-cantidad-barra"><span>29</span></div></div><div class="barras-proceso-dato"><strong>Virgenes: 11</strong><span>72.5%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Con TH</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 13.7931%;"></div><div class="barras-proceso-cantidad-barra"><span>4</span></div></div><div class="barras-proceso-dato"><strong>Faltan: 25</strong><span>13.8%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Reparacion</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno diagnostico" style="width: 0%;"></div><div class="barras-proceso-cantidad-barra"><span>0</span></div></div><div class="barras-proceso-dato"><span>0.0%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Lista para la Venta</div><div class="barras-proceso-entrada-columna"><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 6.66667%;"></div><div class="barras-proceso-cantidad-barra"><span>4</span></div><div class="barras-proceso-marca-mes un-mes" title="1 mes"></div><div class="barras-proceso-marca-mes dos-meses" title="2 meses"></div></div><div class="barras-proceso-meses-escala"><span>0 %<small>0 meses</small></span><span>100 %<small>1 mes</small></span><span>200 %<small>2 meses</small></span><span>300 %<small>3 meses</small></span></div></div><div class="barras-proceso-dato"><strong>Faltan: 56</strong><span>20.0%</span><span class="barras-proceso-meses-valor">Cobertura: 0.20 meses</span></div></div></div>
+        <div id="barras-proceso-lista"><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Entrada de Placas</div><div class="barras-proceso-entrada-columna"><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 50%;"></div><div class="barras-proceso-cantidad-barra"><span>30</span></div><div class="barras-proceso-marca-mes un-mes" title="1 mes"></div><div class="barras-proceso-marca-mes dos-meses" title="2 meses"></div></div><div class="barras-proceso-meses-escala"><span>0 %<small>0 meses</small></span><span>100 %<small>1 mes</small></span><span>200 %<small>2 meses</small></span><span>300 %<small>3 meses</small></span></div></div><div class="barras-proceso-dato"><strong>Faltan: 30</strong><span>150.0%</span><span class="barras-proceso-meses-valor">Cobertura: 1.50 meses</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Con SMD</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 73.3333%;"></div><div class="barras-proceso-cantidad-barra"><span>22</span></div></div><div class="barras-proceso-dato"><strong>Virgenes: 8</strong><span>73.3%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Con TH</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 100%;"></div><div class="barras-proceso-cantidad-barra"><span>22</span></div></div><div class="barras-proceso-dato"><strong>Faltan: 0</strong><span>100.0%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Reparacion</div><div class="barras-proceso-fondo"><div class="barras-proceso-relleno diagnostico" style="width: 0%;"></div><div class="barras-proceso-cantidad-barra"><span>0</span></div></div><div class="barras-proceso-dato"><span>0.0%</span></div></div><div class="barras-proceso-fila"><div class="barras-proceso-nombre">Lista para la Venta</div><div class="barras-proceso-entrada-columna"><div class="barras-proceso-fondo"><div class="barras-proceso-relleno" style="width: 36.6667%;"></div><div class="barras-proceso-cantidad-barra"><span>22</span></div><div class="barras-proceso-marca-mes un-mes" title="1 mes"></div><div class="barras-proceso-marca-mes dos-meses" title="2 meses"></div></div><div class="barras-proceso-meses-escala"><span>0 %<small>0 meses</small></span><span>100 %<small>1 mes</small></span><span>200 %<small>2 meses</small></span><span>300 %<small>3 meses</small></span></div></div><div class="barras-proceso-dato"><strong>Faltan: 38</strong><span>110.0%</span><span class="barras-proceso-meses-valor">Cobertura: 1.10 meses</span></div></div></div>
     </section>
 
 <div class="separador">-------------------------</div>
@@ -2752,36 +2751,6 @@ td.numero-derecha {
 </table>
 </div>
 <div class="separador">-------------------------</div>
-<h2>Componentes Externos</h2>
-<div class="tabla-wrap">
-<table id="tabla-externos">
-<thead>
-<tr>
-<th>idE</th>
-<th>Descripcion</th>
-<th>Existencia</th>
-<th>Cobertura por mes (1, 2 y 3)</th>
-</tr>
-</thead>
-<tbody id="externos-body"><tr><td data-label="idE">61</td><td class="descripcion-celda" data-label="Descripción">CABLE - 4 Corto (Zen)</td><td class="numero-derecha" data-label="Existencia">11</td><td class="especificos-cobertura-celda" data-label="Cobertura por mes"><div class="especificos-cobertura-columna"><div class="especificos-tres-meses"><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 1</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55.0"><div class="especificos-mes-relleno" style="width: 55%;"></div></div><div class="especificos-mes-porcentaje">55 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>11</b><br>Stock restante: <b>0</b></div></div><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 2</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.0"><div class="especificos-mes-relleno" style="width: 0%;"></div></div><div class="especificos-mes-porcentaje">0 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>0</b><br>Stock restante: <b>0</b></div></div><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 3</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.0"><div class="especificos-mes-relleno" style="width: 0%;"></div></div><div class="especificos-mes-porcentaje">0 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>0</b><br>Stock restante: <b>0</b></div></div></div><div class="especificos-cobertura-dato">Solo stock: 11 · Fabricacion-Plan: 20/mes</div></div></td></tr><tr><td data-label="idE">195</td><td class="descripcion-celda" data-label="Descripción">PANTALLA - 5'' - No Touch - DMG80480C050_09WN </td><td class="numero-derecha" data-label="Existencia">25</td><td class="especificos-cobertura-celda" data-label="Cobertura por mes"><div class="especificos-cobertura-columna"><div class="especificos-tres-meses"><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 1</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 1" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100.0"><div class="especificos-mes-relleno" style="width: 100%;"></div></div><div class="especificos-mes-porcentaje">100 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>20</b><br>Stock restante: <b>5</b></div></div><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 2</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 2" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25.0"><div class="especificos-mes-relleno" style="width: 25%;"></div></div><div class="especificos-mes-porcentaje">25 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>5</b><br>Stock restante: <b>0</b></div></div><div class="especificos-mes"><div class="especificos-mes-titulo">Mes 3</div><div class="especificos-mes-fondo" role="progressbar" aria-label="Cobertura mes 3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0.0"><div class="especificos-mes-relleno" style="width: 0%;"></div></div><div class="especificos-mes-porcentaje">0 %</div><div class="especificos-mes-comprobacion">Plan: <b>20</b><br>Stock usado: <b>0</b><br>Stock restante: <b>0</b></div></div></div><div class="especificos-cobertura-dato">Solo stock: 25 · Fabricacion-Plan: 20/mes</div></div></td></tr></tbody>
-</table>
-</div>
-<div class="separador">-------------------------</div>
-<h2>Componentes Fijos</h2>
-<div class="tabla-wrap">
-<table id="tabla-especificos">
-<thead>
-<tr>
-<th>idE</th>
-<th>Descripcion</th>
-<th>Existencia</th>
-<th>Cobertura por mes (1, 2 y 3)</th>
-</tr>
-</thead>
-<tbody id="especificos-body"></tbody>
-</table>
-</div>
-<div class="separador">-------------------------</div>
 <h2>Componentes del Proyecto</h2>
 <div class="tabla-wrap">
 <table id="tabla-proyecto">
@@ -2791,6 +2760,8 @@ td.numero-derecha {
 <th>Descripcion</th>
 <th>Ctdad Proy</th>
 <th>Ctdad Stock</th>
+<th>Consumo mensual del proyecto</th>
+<th>Cobertura (meses)</th>
 </tr>
 </thead>
 <tbody id="proyecto-body"></tbody>
@@ -2822,7 +2793,7 @@ td.numero-derecha {
             © 2026 CircuitDesignMX. Todos los derechos reservados.
         </p>
 <p class="fecha-hora">
-            Fecha y hora: <span id="fecha-hora-dinamica">17/11/2026 12:56:31</span>
+            Fecha y hora: <span id="fecha-hora-dinamica">07/12/2026 16:42:49</span>
 </p>
 </footer>
 <script>
@@ -2831,8 +2802,6 @@ td.numero-derecha {
 
     const CONFIG_ORIGINAL = {
         "proyecto": "DUO Basic",
-        "externos": "61, 195",
-        "fijos": "48",
         "imagen": "imagenes/duo_basic.jpeg",
         "pie": "Imagen de referencia de DUO Basic",
         "detalles": "Detalles Tecnicos.",
@@ -2848,7 +2817,7 @@ td.numero-derecha {
     const CLAVE_PROYECTOS = "circuitdesign_expedientes_proyectos_v1";
     const CLAVE_ANTERIOR = "config_exp_kitled_" + location.pathname;
     const CAMPOS_CONFIG = {
-        proyecto: "cfg-proyecto", externos: "cfg-externos", fijos: "cfg-fijos",
+        proyecto: "cfg-proyecto",
         imagen: "cfg-imagen", pie: "cfg-pie", detalles: "cfg-detalles", detallesTexto: "cfg-detalles-texto",
         tituloTecnico: "cfg-titulo-tecnico", subtituloTecnico: "cfg-subtitulo-tecnico",
         tituloObservaciones: "cfg-titulo-observaciones",
@@ -2879,8 +2848,8 @@ td.numero-derecha {
     config.galeria = Array.isArray(config.galeria) ? config.galeria : [];
     let galeriaBorrador = clonar(config.galeria);
     let PROYECTO = config.proyecto;
-    let COMPONENTES_EXTERNOS = new Set(String(config.externos).split(",").map(x => x.trim()).filter(Boolean));
-    let COMPONENTES_FIJOS = new Set(String(config.fijos).split(",").map(x => x.trim()).filter(Boolean));
+
+
     let temporizadorActualizacion = null;
     const estado = document.getElementById("cfg-estado");
     const seleccionar = document.getElementById("cfg-seleccionar");
@@ -2978,8 +2947,8 @@ td.numero-derecha {
     function aplicarConfiguracion() {
         PROYECTO = config.proyecto;
         dibujarGaleriaVista();
-        COMPONENTES_EXTERNOS = new Set(String(config.externos).split(",").map(x => x.trim()).filter(Boolean));
-        COMPONENTES_FIJOS = new Set(String(config.fijos).split(",").map(x => x.trim()).filter(Boolean));
+
+
         document.querySelector("h1.seccion-principal").textContent = "Expediente " + PROYECTO;
         const imagen = document.querySelector(".seccion-tecnica .imagen-placa img");
         imagen.src = config.imagen;
@@ -3226,7 +3195,8 @@ td.numero-derecha {
             const p = new URLSearchParams({
                 select,
                 limit: String(PAGE_SIZE),
-                offset: String(offset)
+                offset: String(offset),
+                order: ({cs_stock:"idE.asc", cp_proyectos:"cp_id.asc", gs_secuencias:"gs_id.asc"})[tabla]
             });
 
             for (const [k, v] of Object.entries(filtros)) p.set(k, v);
@@ -3252,8 +3222,8 @@ td.numero-derecha {
             if (!Array.isArray(datos)) throw new Error(`${tabla}: respuesta inválida`);
 
             total.push(...datos);
-            if (datos.length < PAGE_SIZE) break;
-            offset += PAGE_SIZE;
+            if (!datos.length) break;
+            offset += datos.length;
         }
 
         return total;
@@ -3752,204 +3722,11 @@ td.numero-derecha {
         return mapa;
     }
 
-    // Cobertura secuencial de Componentes Especificos:
-    // Cada mes tiene como objetivo Fabricacion-Plan.
-    // Las placas ya fabricadas (Fabricacion-TH - Venta-Concretada)
-    // reducen primero la cantidad que aun necesita componentes.
-    // El remanente se aplica Mes 1 -> Mes 2 -> Mes 3.
-    function detalleCoberturaPorMes(cantidad, demandaMensual, montadasTH = 0) {
-        let stockRestante = Math.max(0, numero(cantidad));
-        let fabricadasRestantes = Math.max(0, numero(montadasTH));
-
-        if (!(demandaMensual > 0)) return [];
-
-        const meses = [];
-
-        for (let mes = 0; mes < 3; mes++) {
-            // Primero: placas de este mes que ya fueron fabricadas y, por tanto,
-            // ya no requieren componentes del stock actual.
-            const fabricadasAplicadas = Math.min(demandaMensual, fabricadasRestantes);
-            fabricadasRestantes -= fabricadasAplicadas;
-
-            // Segundo: solo estas placas siguen necesitando componentes.
-            const requiereComponentes = Math.max(0, demandaMensual - fabricadasAplicadas);
-            const stockUsado = Math.min(requiereComponentes, stockRestante);
-            stockRestante -= stockUsado;
-
-            const cubiertoTotal = fabricadasAplicadas + stockUsado;
-            const porcentaje = Math.max(0, Math.min(100,
-                (cubiertoTotal / demandaMensual) * 100
-            ));
-
-            meses.push({
-                porcentaje,
-                plan: demandaMensual,
-                fabricadasAplicadas,
-                requiereComponentes,
-                stockUsado,
-                stockRestante
-            });
-        }
-
-        return meses;
-    }
-
-    function renderGrupoComponentes(tbodyId, ids, stockRows, demandaMensual, montadasTH, opciones = {}) {
-        const tbody = document.getElementById(tbodyId);
-        tbody.replaceChildren();
-
-        const usarFabricadas = opciones.usarFabricadas !== false;
-        const mapa = mapaStock(stockRows);
-        const filas = [...ids]
-            .map(id => mapa.get(id))
-            .filter(Boolean);
-
-        if (!filas.length) {
-            const tr = document.createElement("tr");
-            const td = celda(opciones.mensajeVacio || "Sin componentes.");
-            td.colSpan = 4;
-            tr.appendChild(td);
-            tbody.appendChild(tr);
-            return;
-        }
-
-        for (const r of filas) {
-            const tr = document.createElement("tr");
-            tr.appendChild(celda(texto(r.idE).replace(/\.0$/, "")));
-            tr.appendChild(celda(r.cs_desc, "descripcion-celda"));
-            tr.appendChild(celdaNumero(r.cs_ctda));
-
-            const td = document.createElement("td");
-            td.className = "especificos-cobertura-celda";
-
-            if (!(demandaMensual > 0)) {
-                const aviso = document.createElement("span");
-                aviso.className = "especificos-cobertura-vacio";
-                aviso.textContent = "— (sin Demanda Mensual válida)";
-                td.appendChild(aviso);
-            } else {
-                const cantidad = Math.max(0, numero(r.cs_ctda));
-                // Externos: montadasTH = 0, por lo que solo se contabiliza stock.
-                // Fijos: se conserva la lógica de TH netas + stock.
-                const fabricadasParaCalculo = usarFabricadas ? montadasTH : 0;
-                const detallesMes = detalleCoberturaPorMes(
-                    cantidad,
-                    demandaMensual,
-                    fabricadasParaCalculo
-                );
-
-                const columna = document.createElement("div");
-                columna.className = "especificos-cobertura-columna";
-                const mesesContenedor = document.createElement("div");
-                mesesContenedor.className = "especificos-tres-meses";
-
-                detallesMes.forEach((detalle, i) => {
-                    const avance = detalle.porcentaje;
-                    const mes = document.createElement("div");
-                    mes.className = "especificos-mes";
-
-                    const titulo = document.createElement("div");
-                    titulo.className = "especificos-mes-titulo";
-                    titulo.textContent = "Mes " + (i + 1);
-                    mes.appendChild(titulo);
-
-                    const fondo = document.createElement("div");
-                    fondo.className = "especificos-mes-fondo";
-                    fondo.setAttribute("role", "progressbar");
-                    fondo.setAttribute("aria-label", "Cobertura mes " + (i + 1));
-                    fondo.setAttribute("aria-valuemin", "0");
-                    fondo.setAttribute("aria-valuemax", "100");
-                    fondo.setAttribute("aria-valuenow", avance.toFixed(1));
-                    const relleno = document.createElement("div");
-                    relleno.className = "especificos-mes-relleno";
-                    relleno.style.width = avance + "%";
-                    fondo.appendChild(relleno);
-                    mes.appendChild(fondo);
-
-                    const porcentaje = document.createElement("div");
-                    porcentaje.className = "especificos-mes-porcentaje";
-                    porcentaje.textContent = numeroVisible(Number(avance.toFixed(1))) + " %";
-                    mes.appendChild(porcentaje);
-
-                    const comprobacion = document.createElement("div");
-                    comprobacion.className = "especificos-mes-comprobacion";
-                    if (usarFabricadas) {
-                        comprobacion.innerHTML =
-                            "Plan: <b>" + numeroVisible(detalle.plan) + "</b><br>" +
-                            "Ya fabricadas netas aplicadas: <b>" + numeroVisible(detalle.fabricadasAplicadas) + "</b><br>" +
-                            "Requiere componentes: <b>" + numeroVisible(detalle.requiereComponentes) + "</b><br>" +
-                            "Stock usado: <b>" + numeroVisible(detalle.stockUsado) + "</b><br>" +
-                            "Stock restante: <b>" + numeroVisible(detalle.stockRestante) + "</b>";
-                    } else {
-                        comprobacion.innerHTML =
-                            "Plan: <b>" + numeroVisible(detalle.plan) + "</b><br>" +
-                            "Stock usado: <b>" + numeroVisible(detalle.stockUsado) + "</b><br>" +
-                            "Stock restante: <b>" + numeroVisible(detalle.stockRestante) + "</b>";
-                    }
-                    mes.appendChild(comprobacion);
-                    mesesContenedor.appendChild(mes);
-                });
-
-                columna.appendChild(mesesContenedor);
-
-                const dato = document.createElement("div");
-                dato.className = "especificos-cobertura-dato";
-                if (usarFabricadas) {
-                    dato.textContent = "Ya fabricadas netas: " + numeroVisible(montadasTH) +
-                        " · Stock inicial: " + numeroVisible(cantidad) +
-                        " · Fabricacion-Plan: " + numeroVisible(demandaMensual) + "/mes";
-                } else {
-                    dato.textContent = "Solo stock: " + numeroVisible(cantidad) +
-                        " · Fabricacion-Plan: " + numeroVisible(demandaMensual) + "/mes";
-                }
-                columna.appendChild(dato);
-                td.appendChild(columna);
-            }
-
-            tr.appendChild(td);
-            tbody.appendChild(tr);
-        }
-    }
-
-    function renderEspecificos(stockRows, secuencias) {
-        // Fabricacion-Plan es la meta de cada uno de los tres meses.
-        // gs_ver=C sí participa en los cálculos; solo N queda excluido aquí.
-        const secuenciasValidas = secuencias.filter(
-            r => texto(r.gs_ver).trim().toUpperCase() !== "N"
-        );
-        const demandaMensual = secuenciasValidas
-            .filter(r => claveProcesoBarra(r.gs_proceso) === "fabricacion-plan")
-            .reduce((total, r) => total + numero(r.gs_ctda), 0);
-        const montadasTHBrutas = Math.max(0, secuenciasValidas
-            .filter(r => claveProcesoBarra(r.gs_proceso) === "fabricacion-th")
-            .reduce((total, r) => total + numero(r.gs_ctda), 0));
-        const ventaConcretada = Math.max(0, secuenciasValidas
-            .filter(r => claveProcesoBarra(r.gs_proceso) === "venta-concretada")
-            .reduce((total, r) => total + numero(r.gs_ctda), 0));
-        const montadasTH = Math.max(0, montadasTHBrutas - ventaConcretada);
-
-        // Componente externo 125: exclusivamente stock, sin TH ni Venta-Concretada.
-        renderGrupoComponentes(
-            "externos-body",
-            COMPONENTES_EXTERNOS,
-            stockRows,
-            demandaMensual,
-            montadasTH,
-            { usarFabricadas: false, mensajeVacio: "Sin componentes externos." }
-        );
-
-        // Componentes fijos: conservan la lógica de TH netas + stock.
-        renderGrupoComponentes(
-            "especificos-body",
-            COMPONENTES_FIJOS,
-            stockRows,
-            demandaMensual,
-            montadasTH,
-            { usarFabricadas: true, mensajeVacio: "Sin componentes fijos." }
-        );
-    }
-
-    function renderComponentesProyecto(proyectoRows, stockRows) {
+    function renderComponentesProyecto(proyectoRows, stockRows, secuencias) {
+        const demandaMensual = secuencias.filter(r => {
+            const ver = texto(r.gs_ver).trim().toUpperCase();
+            return ver !== "N" && ver !== "E" && esFabricacionPlanBarra(r.gs_proceso);
+        }).reduce((total, r) => total + numero(r.gs_ctda), 0);
         const tbody = document.getElementById("proyecto-body");
         tbody.replaceChildren();
 
@@ -3974,14 +3751,19 @@ td.numero-derecha {
             if (!item.descripcion && r.cp_desc) item.descripcion = texto(r.cp_desc);
         }
 
+        const cobertura = r => {
+            const consumo = r.cantidad * demandaMensual;
+            const cantidad = stock.get(r.idE)?.cs_ctda;
+            return consumo > 0 && cantidad != null && String(cantidad).trim() !== "" ? numero(cantidad) / consumo : Infinity;
+        };
         const filas = [...agrupado.values()].sort((a, b) =>
-            texto(a.descripcion).localeCompare(texto(b.descripcion), "es", { sensitivity: "base" })
+            cobertura(a) - cobertura(b) || texto(a.descripcion).localeCompare(texto(b.descripcion), "es", { sensitivity: "base" })
         );
 
         if (!filas.length) {
             const tr = document.createElement("tr");
             const td = celda("Sin componentes del proyecto.");
-            td.colSpan = 4;
+            td.colSpan = 6;
             tr.appendChild(td);
             tbody.appendChild(tr);
             return;
@@ -3990,18 +3772,25 @@ td.numero-derecha {
         for (const r of filas) {
             const s = stock.get(r.idE);
             const descripcion = s && texto(s.cs_desc).trim() ? s.cs_desc : r.descripcion;
-            const existencia = s ? numero(s.cs_ctda) : 0;
+            const existencia = s && s.cs_ctda != null && String(s.cs_ctda).trim() !== "" ? numero(s.cs_ctda) : null;
 
             const tr = document.createElement("tr");
             tr.appendChild(celda(r.idE));
             tr.appendChild(celda(descripcion, "descripcion-celda"));
             tr.appendChild(celdaNumero(r.cantidad));
-            tr.appendChild(celdaNumero(existencia));
+            tr.appendChild(existencia === null ? celda("Sin datos", "numero-derecha") : celdaNumero(existencia));
+            tr.appendChild(celdaNumero(r.cantidad * demandaMensual));
+            const meses = cobertura(r);
+            const tdCobertura = celda(existencia === null ? "Sin datos" : Number.isFinite(meses) ? meses.toFixed(2) : "Sin consumo", "numero-derecha");
+            tr.appendChild(tdCobertura);
             tbody.appendChild(tr);
         }
     }
 
+    let solicitudActual = 0;
     async function actualizarTodo() {
+        const solicitud = ++solicitudActual;
+        const proyectoConsultado = PROYECTO;
         const estado = document.getElementById("estado-supabase");
         estado.textContent = "Actualizando datos desde Supabase...";
         estado.style.color = "#657786";
@@ -4016,12 +3805,12 @@ td.numero-derecha {
                         "gs_id","gs_proceso","gs_subproceso","gs_proyecto","gs_lote",
                         "gs_prior","gs_fecha","gs_desc","gs_ctda","gs_estado","gs_ver","gs_fecha_cum"
                     ].join(","),
-                    { gs_proyecto: `eq.${PROYECTO}` }
+                    { gs_proyecto: `eq.${proyectoConsultado}` }
                 ),
                 fetchTabla(
                     "cp_proyectos",
                     ["cp_id","cp_proyecto","cp_idE","cp_desc","cp_ctda"].join(","),
-                    { cp_proyecto: `eq.${PROYECTO}` }
+                    { cp_proyecto: `eq.${proyectoConsultado}` }
                 ),
                 fetchTabla(
                     "cs_stock",
@@ -4029,11 +3818,11 @@ td.numero-derecha {
                 )
             ]);
 
+            if (solicitud !== solicitudActual || proyectoConsultado !== PROYECTO) return;
             renderBarrasProcesos(secuencias);
             renderDisponibilidad(secuencias);
             renderSecuencias(secuencias);
-            renderEspecificos(stockRows, secuencias);
-            renderComponentesProyecto(proyectoRows, stockRows);
+            renderComponentesProyecto(proyectoRows, stockRows, secuencias);
             actualizarFooter();
 
             const hora = new Date().toLocaleTimeString("es-MX", {
@@ -4042,20 +3831,23 @@ td.numero-derecha {
 
             estado.textContent =
                 `Supabase conectado · ${secuencias.length} secuencias · ` +
-                `${proyectoRows.length} registros BOM · ${hora}`;
+                `${proyectoRows.length} registros BOM · ${stockRows.length} registros stock · ${hora}`;
             estado.style.color = "#1f6334";
             estado.style.borderColor = "#b9ddc3";
             estado.style.background = "#eef9f1";
 
         } catch (error) {
+            if (solicitud !== solicitudActual) return;
             console.error(error);
-            estado.textContent = "Error al obtener datos desde Supabase";
+            estado.textContent = "Error al actualizar; datos anteriores no confirmados: " + error.message;
             estado.style.color = "#a02a2a";
             estado.style.borderColor = "#e5b8b8";
             estado.style.background = "#fff1f1";
         }
     }
 
+    document.getElementById("actualizar-stock").addEventListener("click", actualizarTodo);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) actualizarTodo(); });
     aplicarConfiguracion();
     actualizarFooter();
     actualizarTodo();
@@ -4082,23 +3874,13 @@ td.numero-derecha {
             "Estado",
             "Descripción"
         ],
-        "tabla-externos": [
-            "idE",
-            "Descripción",
-            "Existencia",
-            "Cobertura por mes"
-        ],
-        "tabla-especificos": [
-            "idE",
-            "Descripción",
-            "Existencia",
-            "Cobertura por mes"
-        ],
         "tabla-proyecto": [
             "idE",
             "Descripción",
             "Ctdad Proy",
-            "Ctdad Stock"
+            "Ctdad Stock",
+            "Consumo mensual del proyecto",
+            "Cobertura (meses)"
         ]
     };
 
@@ -4124,8 +3906,6 @@ td.numero-derecha {
     const objetivos = [
         "disponibilidad-body",
         "secuencias-body",
-        "externos-body",
-        "especificos-body",
         "proyecto-body"
     ];
 
