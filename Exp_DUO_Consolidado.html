@@ -2176,6 +2176,15 @@ td.numero-derecha {
     transition: width .65s ease;
 }
 
+/* Barra de existencia de Pantalla NT (idE 195). */
+.barras-proceso-relleno.stock-ide195 {
+    background: linear-gradient(90deg, #187052, #42a583);
+}
+.barras-proceso-fila[data-proceso="pantalla-nt-ide195"] .barras-proceso-dato {
+    white-space: normal;
+    flex-wrap: wrap;
+}
+
 /* Únicamente Fabricacion-Diagnostico se muestra en rojo */
 .barras-proceso-relleno.diagnostico {
     background: linear-gradient(90deg, #b52b2b, #e05252);
@@ -2823,7 +2832,7 @@ td.numero-derecha {
         nombre => claveProcesoBarra(nombre)
     );
 
-    function renderBarrasProcesos(secuencias) {
+    function renderBarrasProcesos(secuencias, stock195 = null) {
         const lista = document.getElementById("barras-proceso-lista");
         const planEl = document.getElementById("barras-proceso-plan");
         const escalaEl = document.getElementById("barras-proceso-escala");
@@ -2920,9 +2929,6 @@ td.numero-derecha {
         const thBase = numero(
             (porClave.get(claveProcesoBarra("Fabricacion-TH")) || {}).cantidad
         );
-        const salidaBase = numero(
-            (porClave.get(claveProcesoBarra("Fabricacion-Salida")) || {}).cantidad
-        );
         const barras = ORDEN_BARRAS_PROCESO.map((nombreDeseado, indice) => {
             const clave = CLAVES_BARRAS_PROCESO[indice];
             const encontrado = porClave.get(clave);
@@ -2931,6 +2937,12 @@ td.numero-derecha {
                 nombre: nombreDeseado,
                 cantidad: encontrado ? numero(encontrado.cantidad) : 0
             };
+        });
+
+        // Mostrar directamente la existencia del componente idE 195.
+        barras.push({
+            nombre: "Pantalla-NT-idE195",
+            cantidad: stock195
         });
 
         // Mostrar cada proyecto debajo de SMD, TH y Salida.
@@ -3061,10 +3073,12 @@ td.numero-derecha {
         }
 
         barras.forEach((proceso, indice) => {
-            const cantidad = numero(proceso.cantidad);
             const clave = claveProcesoBarra(proceso.nombre);
+            const esPantallaNT = clave === "pantalla-nt-ide195";
+            const sinStock195 = esPantallaNT && stock195 === null;
+            const cantidad = sinStock195 ? null : numero(proceso.cantidad);
             const esEntrada = clave === "fabricacion-entrada";
-            const esCobertura = esEntrada || clave === "fabricacion-salida";
+            const esCobertura = esEntrada || clave === "fabricacion-salida" || esPantallaNT;
 
             // Referencia específica según la etapa, sin cambiar otras secciones.
             let referencia = maximo;
@@ -3075,8 +3089,8 @@ td.numero-derecha {
             if (clave === "fabricacion-salida") referencia = maximo;
 
             // Si no hay cantidad de referencia, no inventar un porcentaje.
-            const porcentajeReal = referencia > 0
-                ? (cantidad / referencia) * 100
+            const porcentajeReal = referencia > 0 && !sinStock195
+                ? ((esPantallaNT ? Math.max(0, cantidad) : cantidad) / referencia) * 100
                 : null;
             const porcentajeMostrado = porcentajeReal === null
                 ? null
@@ -3097,9 +3111,14 @@ td.numero-derecha {
                 "fabricacion-th": "Con TH",
                 "fabricacion-programacion": "Programacion",
                 "fabricacion-diagnostico": "Reparacion",
-                "fabricacion-salida": "Lista para la Venta"
+                "fabricacion-salida": "Lista para la Venta",
+                "pantalla-nt-ide195": "Pantalla NT"
             };
             nombre.textContent = etiquetasVisibles[clave] || proceso.nombre;
+            if (esPantallaNT) {
+                fila.dataset.proceso = clave;
+                nombre.title = "Existencia de Pantalla NT (idE 195) en cs_stock";
+            }
 
             const fondo = document.createElement("div");
             fondo.className = "barras-proceso-fondo";
@@ -3114,12 +3133,13 @@ td.numero-derecha {
                 relleno.classList.add("diagnostico");
             }
 
+            if (esPantallaNT) relleno.classList.add("stock-ide195");
             relleno.style.width = "0%";
 
             const cantidadBarra = document.createElement("div");
             cantidadBarra.className = "barras-proceso-cantidad-barra";
             const valorDentro = document.createElement("span");
-            valorDentro.textContent = numeroVisible(cantidad);
+            valorDentro.textContent = sinStock195 ? "Sin dato de stock" : numeroVisible(cantidad);
             cantidadBarra.appendChild(valorDentro);
 
             fondo.appendChild(relleno);
@@ -3132,8 +3152,8 @@ td.numero-derecha {
             // Con SMD: "Virgenes" indica las placas de Entrada aún sin SMD.
             // Las demás barras conservan sus referencias y cálculos anteriores.
             const metaFaltante = esCobertura ? referencia * 3 : referencia;
-            const faltante = referencia > 0
-                ? Math.max(0, metaFaltante - cantidad)
+            const faltante = referencia > 0 && !sinStock195
+                ? Math.max(0, metaFaltante - (esPantallaNT ? Math.max(0, cantidad) : cantidad))
                 : null;
             const etiquetaFaltante = clave === "fabricacion-smd" ? "Virgenes" : "Faltan";
             const cantidadTexto = document.createElement("strong");
@@ -3152,6 +3172,11 @@ td.numero-derecha {
                 dato.appendChild(cantidadTexto);
             }
             dato.appendChild(porcentajeTexto);
+            if (esPantallaNT) {
+                const stockTexto = document.createElement("span");
+                stockTexto.textContent = "Stock Pantalla NT (idE 195): " + (sinStock195 ? "—" : numeroVisible(stock195));
+                dato.appendChild(stockTexto);
+            }
 
             fila.appendChild(nombre);
 
@@ -3201,7 +3226,9 @@ td.numero-derecha {
 
             fila.appendChild(dato);
             lista.appendChild(fila);
-            if (PROCESOS_CON_DESGLOSE.has(clave)) {
+            if (esPantallaNT) {
+                agregarDesgloseProyecto("fabricacion-salida", indice);
+            } else if (clave !== "fabricacion-salida" && PROCESOS_CON_DESGLOSE.has(clave)) {
                 agregarDesgloseProyecto(clave, indice);
             }
 
@@ -3271,6 +3298,21 @@ td.numero-derecha {
         }
     }
 
+    async function leerStock195() {
+        try {
+            const filas = await fetchTabla("cs_stock", "idE,cs_ctda", { idE: "eq.195" });
+            if (filas.length !== 1) return null;
+            const valor = filas[0].cs_ctda;
+            if (valor === null || valor === undefined || texto(valor).trim() === "") return null;
+            const stock = Number(valor);
+            return Number.isFinite(stock) ? stock : null;
+        } catch (error) {
+            // Si el stock no es accesible, las barras originales siguen funcionando.
+            console.warn("No se pudo consultar el stock de idE 195", error);
+            return null;
+        }
+    }
+
     async function actualizarTodo() {
         const estado = document.getElementById("estado-supabase");
         estado.textContent = "Actualizando datos desde Supabase...";
@@ -3279,15 +3321,18 @@ td.numero-derecha {
         estado.style.background = "#ffffff";
 
         try {
-            const secuenciasPorProyecto = await Promise.all(PROYECTOS.map(proyecto => fetchTabla(
+            const [stock195, secuenciasPorProyecto] = await Promise.all([
+                leerStock195(),
+                Promise.all(PROYECTOS.map(proyecto => fetchTabla(
                 "gs_secuencias",
                 ["gs_id","gs_proceso","gs_subproceso","gs_proyecto","gs_lote",
                  "gs_prior","gs_fecha","gs_desc","gs_ctda","gs_estado","gs_ver","gs_fecha_cum"].join(","),
                 { gs_proyecto: `eq.${proyecto}` }
-            )));
+                )))
+            ]);
             const secuencias = secuenciasPorProyecto.flat();
 
-            renderBarrasProcesos(secuencias);
+            renderBarrasProcesos(secuencias, stock195);
             renderDisponibilidad(secuencias);
             renderSecuenciasDUO(secuencias);
             actualizarFooter();
