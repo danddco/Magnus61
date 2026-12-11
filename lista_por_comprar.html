@@ -262,23 +262,6 @@ td.id-b {
 }
 </style>
 
-<style>
-
-/* Filtros de Proyecto y Acción (campo gs_proceso) */
-.filtros-estructurados {
-  width:96%; margin:0 auto 12px; padding:12px;
-  display:flex; flex-wrap:wrap; gap:12px; align-items:end;
-  background:#fff; border:1px solid #cfd6dc; border-radius:9px;
-  box-shadow:0 1px 4px rgba(0,0,0,.04);
-}
-.filtro-campo {display:flex; flex:1 1 250px; flex-direction:column; gap:5px; min-width:180px;}
-.filtro-campo label {font:800 14px Arial,sans-serif; color:#30485d;}
-.filtro-campo select {width:100%; min-height:42px; padding:7px 10px; border:1px solid #b8c4ce; border-radius:7px; background:#fff; font:700 15px Arial,sans-serif; color:#26333f;}
-#limpiar-filtros {min-height:42px; padding:8px 14px; border:0; border-radius:7px; background:#e9eef2; color:#30485d; font:800 14px Arial,sans-serif; cursor:pointer;}
-#limpiar-filtros:hover {background:#dbe4eb;}
-@media(max-width:700px) {.filtros-estructurados {width:100%; padding:9px;} .filtro-campo {flex-basis:100%;}}
-
-</style>
 </head>
 <body>
 <header id="cabecera">
@@ -367,6 +350,8 @@ td.id-b {
                 color: var(--baja-txt);
             }
 
+            tr.cancelado { background: #f2f2f2 !important; color: #777 !important; }
+            tr.cancelado td::before { color: #777 !important; }
             .cumplido {
                 background-color: var(--blanco) !important;
                 color: var(--texto) !important;
@@ -551,17 +536,6 @@ td.id-b {
             Conectando con Supabase...
         </div>
 
-<div class="filtros-estructurados" aria-label="Filtros de la bitácora">
-  <div class="filtro-campo">
-    <label for="filtro-proyecto">Proyecto</label>
-    <select id="filtro-proyecto"><option value="">Todos los proyectos</option></select>
-  </div>
-  <div class="filtro-campo">
-    <label for="filtro-accion">Acción (Proceso)</label>
-    <select id="filtro-accion"><option value="">Todas las acciones</option></select>
-  </div>
-  <button id="limpiar-filtros" type="button">Limpiar filtros</button>
-</div>
 <div class="filtro-texto-wrap">
   <label for="filtro-texto">Filtrar:</label>
   <input
@@ -577,8 +551,6 @@ td.id-b {
 <table>
 <thead>
 <tr><th>id_B</th>
-<th>Proyecto</th>
-<th>Proceso</th>
 <th>Fecha</th>
 <th>Descripción</th>
 <th>Prioridad</th>
@@ -587,7 +559,7 @@ td.id-b {
 </thead>
 <tbody id="secuencias-body">
 <tr>
-<td colspan="7" style="text-align:center; padding:24px;">
+<td colspan="5" style="text-align:center; padding:24px;">
                             Cargando datos directamente desde Supabase...
                         </td>
 </tr>
@@ -608,7 +580,7 @@ td.id-b {
         "xjw3tRBPZoS4YX49VS7Nn1HT9Owv-q8fR4txMivjIuM";
 
     const TABLA = "gs_secuencias";
-    // Se muestran las solicitudes de compra G y P; lectura en lotes de 1000.
+    // Se muestran Compra-Solicitud, Brain-Regla-1 y Brain-Regla-2 con gs_ver G o P; lectura en lotes de 1000.
     const LIMITE_LECTURA = 1000;
 
     const tbody = document.getElementById("secuencias-body");
@@ -616,9 +588,6 @@ td.id-b {
     const filtroTexto = document.getElementById("filtro-texto");
     const limpiarFiltroTexto = document.getElementById("limpiar-filtro-texto");
     const estadoFiltroTexto = document.getElementById("estado-filtro-texto");
-    const filtroProyecto = document.getElementById("filtro-proyecto");
-    const filtroAccion = document.getElementById("filtro-accion");
-    const limpiarFiltros = document.getElementById("limpiar-filtros");
     let datosCargados = [];
     let cargaEnCurso = false;
 
@@ -670,29 +639,9 @@ td.id-b {
         return normalizarBusqueda(partes.join(" "));
     }
 
-    function actualizarOpcionesFiltros() {
-        // Conservar las selecciones durante la actualización automática de Supabase.
-        const proyectoActual = filtroProyecto.value;
-        const accionActual = filtroAccion.value;
-        const actualizar = (select, campo, titulo, actual) => {
-            const valores = [...new Set(datosCargados.map(r => texto(r[campo]).trim()).filter(Boolean))]
-                .sort((a, b) => a.localeCompare(b, "es", {sensitivity:"base", numeric:true}));
-            select.replaceChildren();
-            select.add(new Option(titulo, ""));
-            valores.forEach(v => select.add(new Option(v, v)));
-            select.value = valores.includes(actual) ? actual : "";
-        };
-        actualizar(filtroProyecto, "gs_proyecto", "Todos los proyectos", proyectoActual);
-        actualizar(filtroAccion, "gs_proceso", "Todas las acciones", accionActual);
-    }
-
     function aplicarFiltroTexto() {
         const termino = filtroTexto ? normalizarBusqueda(filtroTexto.value) : "";
-        const proyecto = filtroProyecto.value;
-        const accion = filtroAccion.value;
         const filtrados = datosCargados.filter(registro =>
-            (!proyecto || texto(registro.gs_proyecto).trim() === proyecto) &&
-            (!accion || texto(registro.gs_proceso).trim() === accion) &&
             (!termino || textoBusquedaRegistro(registro).includes(termino))
         );
         const visibles = filtrados;
@@ -799,6 +748,7 @@ td.id-b {
             Boolean(fechaCum) ||
             estadoRegistro === "resuelto";
 
+        if (estadoRegistro === "cancelado") return "cancelado";
         if (cumplido) return "cumplido";
         if (prioridad === "1") return "prioridad-alta";
         if (prioridad === "2") return "prioridad-media";
@@ -825,7 +775,7 @@ td.id-b {
             const tr = document.createElement("tr");
             const td = document.createElement("td");
 
-            td.colSpan = 7;
+            td.colSpan = 5;
             td.style.textAlign = "center";
             td.style.padding = "24px";
             td.textContent = "No hay secuencias para mostrar.";
@@ -844,25 +794,6 @@ td.id-b {
                     "id_B",
                     registro.gs_id,
                     "id-b",
-                    false
-                )
-            );
-
-            const proyecto = crearCelda(
-                "Proyecto",
-                registro.gs_proyecto,
-                "",
-                true
-            );
-            proyecto.style.fontWeight = "800";
-
-            tr.appendChild(proyecto);
-
-            tr.appendChild(
-                crearCelda(
-                    "Proceso",
-                    registro.gs_proceso,
-                    "",
                     false
                 )
             );
@@ -908,7 +839,11 @@ td.id-b {
                 Boolean(fechaCum) ||
                 estadoRegistro.toLowerCase() === "resuelto";
 
-            if (
+            if (estadoRegistro.toLowerCase() === "cancelado") {
+                estadoTd.textContent = "Cancelado";
+            } else if (!cumplido && texto(registro.gs_accion).trim() === "Brain-Compra-Realizada") {
+                estadoTd.textContent = "Compra realizada · pendiente de recepción";
+            } else if (
                 estadoRegistro.toLowerCase() === "pendiente" &&
                 !cumplido
             ) {
@@ -937,7 +872,7 @@ td.id-b {
         const columnas = [
             "gs_id", "gs_proceso", "gs_proyecto", "gs_lote",
             "gs_fecha", "gs_desc", "gs_ctda", "gs_prior",
-            "gs_estado", "gs_ver", "gs_fecha_cum"
+            "gs_estado", "gs_ver", "gs_fecha_cum", "gs_accion"
         ].join(",");
 
         try {
@@ -949,7 +884,7 @@ td.id-b {
                 // por la ausencia de un ORDER BY explícito.
                 const params = new URLSearchParams({
                     select: columnas,
-                    gs_proceso: "eq.Compra-Solicitud",
+                    gs_proceso: "in.(Compra-Solicitud,Brain-Regla-1,Brain-Regla-2,Brain-Regla-3)",
                     gs_ver: "in.(G,P)",
                     order: "gs_id.asc",
                     limit: String(LIMITE_LECTURA),
@@ -985,7 +920,6 @@ td.id-b {
             // La consulta aplica ambos filtros antes de paginar los resultados.
             todos.sort(comparar);
             datosCargados = todos;
-            actualizarOpcionesFiltros();
             const resumenFiltro = aplicarFiltroTexto();
 
             const ahora = new Date().toLocaleTimeString("es-MX", {
@@ -1004,15 +938,6 @@ td.id-b {
             cargaEnCurso = false;
         }
     }
-
-    filtroProyecto.addEventListener("change", aplicarFiltroTexto);
-    filtroAccion.addEventListener("change", aplicarFiltroTexto);
-    limpiarFiltros.addEventListener("click", () => {
-        filtroProyecto.value = "";
-        filtroAccion.value = "";
-        if (filtroTexto) filtroTexto.value = "";
-        aplicarFiltroTexto();
-    });
 
     if (filtroTexto) {
         filtroTexto.addEventListener("input", () => {
